@@ -32,52 +32,52 @@ const BusinessCard: React.FC<BusinessCardProps> = ({ business, lang, onClick, la
   return (
     <div 
       onClick={() => onClick(business)}
-      className="group relative cursor-pointer glass-panel rounded-2xl p-5 transition-all duration-300 hover:border-red-500/50 hover:bg-white/10"
+      className="group relative cursor-pointer glass-panel rounded-xl md:rounded-2xl p-3 md:p-5 transition-all duration-300 hover:border-red-500/50 hover:bg-white/10 flex flex-col h-full"
     >
-      <div className="flex justify-between items-start mb-3">
-        <span className="inline-block px-2 py-1 text-xs font-semibold text-white/70 bg-white/10 rounded-lg backdrop-blur-sm">
+      <div className="flex justify-between items-start mb-2 md:mb-3">
+        <span className="inline-block px-1.5 py-0.5 md:px-2 md:py-1 text-[10px] md:text-xs font-semibold text-white/70 bg-white/10 rounded-md md:rounded-lg backdrop-blur-sm truncate max-w-[70%]">
           {category}
         </span>
-        <div className="flex gap-1">
-            {business.is_verified && <CheckCircle className="w-4 h-4 text-blue-400" />}
-            {business.is_top && <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />}
-            {isNew(business.created_at) && <Sparkles className="w-4 h-4 text-brand-red" />}
+        <div className="flex gap-0.5 md:gap-1 shrink-0">
+            {business.is_verified && <CheckCircle className="w-3 h-3 md:w-4 md:h-4 text-blue-400" />}
+            {business.is_top && <Star className="w-3 h-3 md:w-4 md:h-4 text-yellow-400 fill-yellow-400" />}
+            {isNew(business.created_at) && <Sparkles className="w-3 h-3 md:w-4 md:h-4 text-brand-red" />}
         </div>
       </div>
 
-      <h3 className="text-xl font-bold text-white mb-1 group-hover:text-brand-red transition-colors">
+      <h3 className="text-sm md:text-xl font-bold text-white mb-1 group-hover:text-brand-red transition-colors line-clamp-2 md:line-clamp-none">
         {name}
       </h3>
       
-      <p className="text-sm text-gray-400 mb-3 italic truncate">
+      <p className="text-xs md:text-sm text-gray-400 mb-2 md:mb-3 italic truncate">
         {tagline}
       </p>
 
-      <div className="flex items-center gap-2 text-gray-300 text-sm mb-6">
-        <MapPin className="w-4 h-4 text-brand-red" />
-        <span>{province}</span>
+      <div className="flex items-center gap-1 md:gap-2 text-gray-300 text-xs md:text-sm mb-3 md:mb-6 mt-auto">
+        <MapPin className="w-3 h-3 md:w-4 md:h-4 text-brand-red shrink-0" />
+        <span className="truncate">{province}</span>
       </div>
 
-      <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
-        <div className="flex gap-3">
+      <div className="flex items-center justify-between border-t border-white/10 pt-3 md:pt-4">
+        <div className="flex gap-1 md:gap-3">
           {business.phone && (
-            <button className="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors" title="Call">
-              <Phone className="w-4 h-4" />
+            <button className="p-1.5 md:p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors" title="Call">
+              <Phone className="w-3 h-3 md:w-4 md:h-4" />
             </button>
           )}
           {business.telegram && (
-            <button className="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-blue-400 transition-colors" title="Telegram">
-              <Send className="w-4 h-4" />
+            <button className="p-1.5 md:p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-blue-400 transition-colors" title="Telegram">
+              <Send className="w-3 h-3 md:w-4 md:h-4" />
             </button>
           )}
           {business.map_url && (
-            <button className="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-green-400 transition-colors" title="Map">
-              <Map className="w-4 h-4" />
+            <button className="hidden md:block p-1.5 md:p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-green-400 transition-colors" title="Map">
+              <Map className="w-3 h-3 md:w-4 md:h-4" />
             </button>
           )}
         </div>
-        <span className="text-xs font-bold text-brand-red group-hover:underline">
-          {labels.view} &rarr;
+        <span className="text-[10px] md:text-xs font-bold text-brand-red group-hover:underline whitespace-nowrap ml-2">
+          {labels.view} <span className="hidden md:inline">&rarr;</span>
         </span>
       </div>
     </div>
